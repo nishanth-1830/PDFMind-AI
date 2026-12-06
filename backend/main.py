@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from pdf_utils import process_pdf
 import rag
 import llm
+import db
 
 app = FastAPI(title="PDFMind AI")
 
@@ -28,6 +29,12 @@ class ChatRequest(BaseModel):
 class ToolRequest(BaseModel):
     session_id: str
     doc_ids: Optional[List[str]] = None
+
+
+class ScoreRequest(BaseModel):
+    session_id: str
+    score: int
+    total: int
 
 
 def get_text(session_id, doc_ids=None, limit=8000):
@@ -74,6 +81,14 @@ def upload(session_id: str = Form(...), file: UploadFile = File(...)):
         rag.add_document(session_id, doc_id, file.filename, chunks)
     except Exception as e:
         raise HTTPException(500, f"AI processing failed: {e}")
+
+    # Save a record in Supabase
+    db.insert("documents", {
+        "session_id": session_id,
+        "doc_id": doc_id,
+        "filename": file.filename,
+        "chunks": len(chunks),
+    })
     return {"doc_id": doc_id, "filename": file.filename, "chunks": len(chunks)}
 
 
@@ -85,6 +100,7 @@ def documents(session_id: str):
 @app.delete("/api/documents/{doc_id}")
 def remove_document(doc_id: str, session_id: str):
     rag.delete_document(session_id, doc_id)
+    db.delete_document(session_id, doc_id)
     return {"ok": True}
 
 
@@ -102,6 +118,14 @@ def chat(req: ChatRequest):
         s = {"filename": h["filename"], "page": h["page"]}
         if s not in sources:
             sources.append(s)
+
+    # Save the chat in Supabase
+    db.insert("chat_history", {
+        "session_id": req.session_id,
+        "question": req.question,
+        "answer": answer,
+        "sources": sources,
+    })
     return {"answer": answer, "sources": sources}
 
 
@@ -137,6 +161,17 @@ def flashcards(req: ToolRequest):
         return {"cards": llm.make_flashcards(text)}
     except Exception:
         raise HTTPException(500, "Could not create flashcards. Please try again.")
+
+
+@app.post("/api/score")
+def save_score(req: ScoreRequest):
+    """Save a finished quiz score in Supabase."""
+    db.insert("quiz_scores", {
+        "session_id": req.session_id,
+        "score": req.score,
+        "total": req.total,
+    })
+    return {"ok": True}
 
 
 # Must stay LAST: serves the website

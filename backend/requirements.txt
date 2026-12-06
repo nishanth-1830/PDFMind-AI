@@ -5,3 +5,4 @@ python-dotenv
 pymupdf
 chromadb
 google-genai
+httpx
