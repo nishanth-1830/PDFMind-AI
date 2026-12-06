@@ -109,17 +109,18 @@ Interactive API docs are available at `http://127.0.0.1:8000/docs` when the serv
 ---
  
 ## 🗄️ Data Storage
- 
-PDFMind AI uses **ChromaDB** as its database. Each visitor has one collection named `s_<session_id>`, and each record holds:
- 
-| Field | Content |
+
+PDFMind AI uses two databases:
+
+**Supabase (PostgreSQL)** stores the application data:
+
+| Table | Columns |
 |---|---|
-| `id` | `<doc_id>_<chunk_number>` |
-| `document` | Text of the chunk |
-| `embedding` | Vector of the chunk |
-| `metadata` | `doc_id`, `filename`, `page` |
- 
----
+| `documents` | id, session_id, doc_id, filename, chunks, created_at |
+| `chat_history` | id, session_id, question, answer, sources, created_at |
+| `quiz_scores` | id, session_id, score, total, created_at |
+
+**ChromaDB** stores the vector embeddings of every PDF chunk (id, text, embedding, doc_id, filename, page) for semantic search.
  
 ## 🚀 Getting Started
  

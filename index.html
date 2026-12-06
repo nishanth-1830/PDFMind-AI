@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDFMind AI | Intelligent Document Understanding</title>
+  <style>
+    :root { --brand:#6366f1; --ink:#1e1b4b; --muted:#6b7280; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--ink);
+      background:linear-gradient(135deg,#eef2ff,#fdf2f8 50%,#ecfeff); line-height:1.6; }
+    header { background:linear-gradient(135deg,#312e81,#4f46e5 60%,#7c3aed); color:#fff;
+      text-align:center; padding:70px 20px; }
+    header h1 { margin:0; font-size:46px; }
+    header h1 span { color:#fbcfe8; }
+    header p { max-width:700px; margin:14px auto 28px; color:#e0e7ff; font-size:18px; }
+    .btn { display:inline-block; margin:6px; padding:12px 26px; border-radius:10px;
+      text-decoration:none; font-weight:700; background:#fff; color:#4f46e5; }
+    .btn.alt { background:transparent; color:#fff; border:2px solid #fff; }
+    main { max-width:1000px; margin:0 auto; padding:40px 20px; }
+    h2 { text-align:center; margin:40px 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { background:#fff; border-radius:14px; padding:20px;
+      box-shadow:0 6px 20px rgba(79,70,229,.1); }
+    .card h3 { margin:0 0 6px; color:var(--brand); }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .flow { background:#fff; border-radius:14px; padding:20px; text-align:center;
+      box-shadow:0 6px 20px rgba(79,70,229,.1); font-weight:600; }
+    .note { background:#fef3c7; border-radius:12px; padding:16px; margin-top:30px;
+      font-size:14px; color:#92400e; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-size:14px; }
+    a { color:var(--brand); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 PDFMind <span>AI</span></h1>
+    <p>An Intelligent Multi-Document Understanding, Question Answering and Personalized Learning Platform</p>
+    <a class="btn" href="https://github.com/nishanth-1830/PDFMind-AI">View Source Code</a>
+    <a class="btn alt" href="https://github.com/nishanth-1830/PDFMind-AI#readme">Read the README</a>
+  </header>
+
+  <main>
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>💬 Chat with PDFs</h3><p>Ask questions in plain English about one or many documents.</p></div>
+      <div class="card"><h3>📌 Page Citations</h3><p>Every answer shows the file name and page number.</p></div>
+      <div class="card"><h3>📝 Summary</h3><p>Short overview with key points from your documents.</p></div>
+      <div class="card"><h3>🧠 Quiz</h3><p>Multiple-choice questions with scores and history.</p></div>
+      <div class="card"><h3>🃏 Flashcards</h3><p>Click-to-flip cards for quick revision.</p></div>
+      <div class="card"><h3>🔓 No Login</h3><p>Open the website and start right away.</p></div>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="flow">Upload PDF → Extract text → Split into chunks → Create embeddings → Store in ChromaDB → Ask a question → Retrieve relevant chunks → Gemini answers with page citations</div>
+
+    <h2>Tech Stack</h2>
+    <div class="grid">
+      <div class="card"><h3>Frontend</h3><p>HTML, CSS, JavaScript</p></div>
+      <div class="card"><h3>Backend</h3><p>Python, FastAPI</p></div>
+      <div class="card"><h3>AI</h3><p>Google Gemini API (RAG)</p></div>
+      <div class="card"><h3>Databases</h3><p>Supabase (PostgreSQL) and ChromaDB</p></div>
+      <div class="card"><h3>PDF Processing</h3><p>PyMuPDF</p></div>
+    </div>
+
+    <div class="note">
+      <b>Note:</b> PDFMind AI needs a Python backend, so the interactive app runs locally
+      (see the <a href="https://github.com/nishanth-1830/PDFMind-AI#readme">README</a> for setup steps).
+      This page is a project overview.
+    </div>
+  </main>
+
+  <footer>Built by K. Nishanth Reddy · Capstone Project</footer>
+</body>
+</html>

@@ -190,6 +190,8 @@ function loadHistory() {
 }
 
 function saveScore(score, total) {
+    fetch(API + "/score", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: sessionId, score, total }) }).catch(() => {});
   let h = [];
   try { h = JSON.parse(localStorage.getItem("pdfmind_scores") || "[]"); } catch (e) {}
   h.push({ date: new Date().toLocaleDateString(), score, total });
